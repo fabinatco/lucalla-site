@@ -85,9 +85,14 @@ label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}
     if(!v){msg.textContent=T.needSite;site.focus();return;}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())){msg.textContent=T.needEmail;email.focus();return;}
     btn.disabled=true;msg.textContent=T.sending;
-    var payload={access_key:'2407ed30-f8c9-45f0-bf0e-2a5b3aa9d3f3',subject:'Lucalla voice demo entry',website:v,email:email.value.trim(),language:he?'he':'en',request_type:'voice_demo_entry',botcheck:f.botcheck.checked};
-    try{fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),keepalive:true});}catch(err){}
-    location.href='https://voice.lucalla.com/auto?site='+encodeURIComponent(v);
+    var payload={access_key:'e0d0b245-2af0-4234-ab09-62ed452e7524',subject:'Lucalla demo started',website:v,email:email.value.trim(),language:he?'he':'en',request_type:'voice_demo_entry',botcheck:f.botcheck.checked};
+    try{
+      var r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});
+      var j=await r.json();
+      if(r.ok&&j.success===true){location.href='https://voice.lucalla.com/auto?site='+encodeURIComponent(v);return;}
+      msg.textContent=T.fail;
+    }catch(err){msg.textContent=T.fail;}
+    btn.disabled=false;
   });
 })();
 </script>
