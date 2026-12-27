@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Try a conversation with the Lucalla receptionist</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Enter your clinic website and work email to open the Lucalla voice demo with your own site.">
+<meta name="description" content="Enter your business website and work email to open the Lucalla voice demo with your own site.">
 <style>
 :root{--navy:#102A4C;--navy-deep:#0B1E38;--peach:#EEB797;--peach-deep:#DE8F5C;--paper:#FAF6EF;--mut:#5B6B82}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -36,12 +36,12 @@ label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}
   <a class="brand" href="https://lucalla.com/">Lucalla</a>
   <div class="kicker" id="kicker">Live voice demo</div>
   <h1 id="h1">Talk to a receptionist that already knows your business</h1>
-  <p class="sub" id="sub">Enter your clinic website and work email. We use them to open the demo with your own site and to follow up with you. Then you start the call.</p>
+  <p class="sub" id="sub">Enter your business website and work email. We use them to open the demo with your own site and to follow up with you. Then you start the call.</p>
   <form id="gate" novalidate>
-    <label for="demo-site" id="lbl-site">Clinic website</label>
-    <input class="input" id="demo-site" name="website" placeholder="yourpractice.com" autocomplete="url" inputmode="url" maxlength="200" required type="text">
+    <label for="demo-site" id="lbl-site">Business website</label>
+    <input class="input" id="demo-site" name="website" placeholder="yourbusiness.com" autocomplete="url" inputmode="url" maxlength="200" required type="text">
     <label for="demo-email" id="lbl-email">Work email</label>
-    <input class="input" id="demo-email" name="email" placeholder="you@yourpractice.com" autocomplete="email" maxlength="254" required type="email">
+    <input class="input" id="demo-email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" maxlength="254" required type="email">
     <input aria-hidden="true" autocomplete="off" class="hp" name="botcheck" tabindex="-1" type="checkbox">
     <div class="h-captcha" data-captcha="true" style="margin:6px 0 14px"></div>
     <button class="cta" type="submit" id="go"><span class="play"><svg width="13" height="13" viewBox="0 0 24 24" fill="#102A4C"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span id="btn-text">Try the voice demo</span></button>
@@ -66,8 +66,8 @@ label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}
   }:{
     kicker:'Live voice demo',
     h1:'Talk to a receptionist that already knows your business',
-    sub:'Enter your clinic website and work email. We use them to open the demo with your own site and to follow up with you. Then you start the call.',
-    site:'Clinic website',email:'Work email',btn:'Try the voice demo',
+    sub:'Enter your business website and work email. We use them to open the demo with your own site and to follow up with you. Then you start the call.',
+    site:'Business website',email:'Work email',btn:'Try the voice demo',
     needSite:'Enter your website address.',needEmail:'Enter a valid email address.',
     captcha:'Please check the captcha box first.',
     sending:'Sending...',fail:'Something went wrong and your details were not sent. Please try again or email hello@lucalla.com.',
