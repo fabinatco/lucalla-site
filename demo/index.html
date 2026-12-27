@@ -43,7 +43,6 @@ label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}
     <label for="demo-email" id="lbl-email">Work email</label>
     <input class="input" id="demo-email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" maxlength="254" required type="email">
     <input aria-hidden="true" autocomplete="off" class="hp" name="botcheck" tabindex="-1" type="checkbox">
-    <div class="h-captcha" data-captcha="true" style="margin:6px 0 14px"></div>
     <button class="cta" type="submit" id="go"><span class="play"><svg width="13" height="13" viewBox="0 0 24 24" fill="#102A4C"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span id="btn-text">Try the voice demo</span></button>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
   </form>
@@ -85,29 +84,12 @@ label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}
     var v=site.value.trim().replace(/^https?:\/\//i,'').replace(/\/+$/,'');
     if(!v){msg.textContent=T.needSite;site.focus();return;}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())){msg.textContent=T.needEmail;email.focus();return;}
-    var tok=(f.querySelector('textarea[name=h-captcha-response]')||{value:''}).value;
-    if(!tok){msg.textContent=T.captcha;return;}
     btn.disabled=true;msg.textContent=T.sending;
-    try{
-      var r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
-        access_key:'2407ed30-f8c9-45f0-bf0e-2a5b3aa9d3f3',
-        subject:'Lucalla voice demo entry',
-        website:v,email:email.value.trim(),
-        language:he?'he':'en',request_type:'voice_demo_entry',
-        botcheck:f.botcheck.checked,'h-captcha-response':tok
-      })});
-      var j=await r.json();
-      if(r.ok&&j.success===true){
-        msg.textContent='';
-        location.href='https://voice.lucalla.com/auto?site='+encodeURIComponent(v);
-        return;
-      }
-      msg.textContent=T.fail;
-    }catch(err){msg.textContent=T.fail;}
-    finally{btn.disabled=false;}
+    var payload={access_key:'2407ed30-f8c9-45f0-bf0e-2a5b3aa9d3f3',subject:'Lucalla voice demo entry',website:v,email:email.value.trim(),language:he?'he':'en',request_type:'voice_demo_entry',botcheck:f.botcheck.checked};
+    try{fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),keepalive:true});}catch(err){}
+    location.href='https://voice.lucalla.com/auto?site='+encodeURIComponent(v);
   });
 })();
 </script>
-<script async defer src="https://web3forms.com/client/script.js"></script>
 </body>
 </html>
